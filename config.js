@@ -13,6 +13,6 @@
 // 값을 채운 뒤 저장하면 대시보드가 바로 로그인 화면을 띄웁니다.
 
 window.AI_OFFICE_CONFIG = {
-  GOOGLE_CLIENT_ID: "",
-  RELAY_URL: ""
+  GOOGLE_CLIENT_ID: "782316973180-605t1k2ok1d51lk2ij6fkdh9mpk2l8bv.apps.googleusercontent.com",
+  RELAY_URL: "https://ai-office-relay-mcgb.onrender.com"
 };
