@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>AI 비서실 · 피클AI + 메타 뮤즈</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="setupBanner" class="setup-banner" hidden></div>
+
+<!-- ── 로그인 ───────────────────────────────────────────────── -->
+<section id="loginView" class="login-view" hidden>
+  <div class="login-card">
+    <div class="login-mark">🤖</div>
+    <h1>AI 비서실</h1>
+    <p class="login-sub">피클AI + 메타 뮤즈 · 4·6·8턴 자동 회의</p>
+    <div id="gsiButton" class="gsi-slot"></div>
+    <p id="loginHint" class="login-hint"></p>
+  </div>
+</section>
+
+<!-- ── 앱 ──────────────────────────────────────────────────── -->
+<div id="appView" class="app-view" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🤖</span>
+      <span class="brand-text"><strong>AI 비서실</strong><small>피클AI + 메타 뮤즈</small></span>
+    </div>
+    <div class="who">
+      <span id="whoami" class="who-mail"></span>
+      <button id="logoutBtn" class="ghost-btn" type="button">나가기</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-tab="orders" role="tab" type="button">🗂 비서실 지시</button>
+    <button class="tab" data-tab="room" role="tab" type="button">💬 에이전트 채팅방</button>
+  </nav>
+
+  <main class="main">
+    <!-- 탭 1 : 비서실 지시 -->
+    <section id="ordersPane" class="pane">
+      <div class="card">
+        <h2 class="card-title">누구에게 지시할까요</h2>
+        <div class="targets" id="orderTargets">
+          <button class="target" data-target="pickle" type="button">
+            <span class="target-emoji">🥒</span>
+            <b>피클AI</b>
+            <small>실행 · 계획 · 내 일정</small>
+          </button>
+          <button class="target is-selected" data-target="muse" type="button">
+            <span class="target-emoji">🎼</span>
+            <b>메타 뮤즈</b>
+            <small>아이디어 · 카피 · 기획</small>
+          </button>
+        </div>
+        <label class="sr-only" for="orderInput">지시 내용</label>
+        <textarea id="orderInput" rows="3" placeholder="한 번만 물어볼 내용을 적어 주세요. 답은 이 화면에 붙습니다."></textarea>
+        <div class="send-row">
+          <span id="orderStatus" class="status" role="status"></span>
+          <button id="orderSend" class="primary-btn" type="button">지시 보내기</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">지시 기록 <span class="card-note">25초마다 새 답변 확인</span></h2>
+        <div id="orderList" class="order-list"></div>
+      </div>
+    </section>
+
+    <!-- 탭 2 : 에이전트 채팅방 -->
+    <section id="roomPane" class="pane" hidden>
+      <div class="room-head">
+        <span class="room-meta" id="roomMeta">피클AI · 메타 뮤즈가 함께 있는 방</span>
+        <button id="clearRoom" class="ghost-btn" type="button">화면 비우기</button>
+      </div>
+
+      <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+      <div class="composer">
+        <div class="composer-top">
+          <div class="seg" role="group" aria-label="질문 방식">
+            <button class="seg-btn is-active" data-mode="single" type="button">💬 1회 질문</button>
+            <button class="seg-btn" data-mode="meeting" type="button">🤝 자동 회의</button>
+          </div>
+          <div id="turnPills" class="pills" hidden role="group" aria-label="회의 턴 수">
+            <button class="pill is-active" data-turns="4" type="button">4턴</button>
+            <button class="pill" data-turns="6" type="button">6턴</button>
+            <button class="pill" data-turns="8" type="button">8턴</button>
+          </div>
+          <div id="singleTarget" class="pills" role="group" aria-label="질문 대상">
+            <button class="pill is-active" data-target="muse" type="button">메타 뮤즈</button>
+            <button class="pill" data-target="pickle" type="button">피클AI</button>
+          </div>
+        </div>
+        <div class="composer-input">
+          <label class="sr-only" for="chatInput">메시지</label>
+          <textarea id="chatInput" rows="1" placeholder="1회 질문을 적어 주세요"></textarea>
+          <button id="chatSend" class="primary-btn round" type="button">보내기</button>
+        </div>
+        <div id="chatStatus" class="status" role="status"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="app.js"></script>
+</body>
+</html>
